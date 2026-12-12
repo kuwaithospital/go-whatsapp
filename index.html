@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Redirecting to WhatsApp...</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: -apple-system, "Fira Sans", Segoe UI, Roboto, Arial, sans-serif;
+    background: #0a2a4a; /* Kuwait Hospital dark blue */
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .box { max-width: 420px; padding: 24px; }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid rgba(255,255,255,0.25);
+    border-top-color: #4ea8de; /* light blue */
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  a.fallback { color: #9fd3ff; }
+  p { line-height: 1.5; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner"></div>
+    <p>Taking you to WhatsApp&hellip;</p>
+    <p><a class="fallback" id="fallbackLink" href="#">Click here if you are not redirected automatically</a></p>
+  </div>
+
+<!-- ==========================================================
+     1) GA4 tag — replace G-XXXXXXX with the real Measurement ID.
+     If GA4 is already loaded site-wide (e.g. via a tag manager
+     plugin on this site), you can delete this block entirely —
+     just keep the script below it.
+     ========================================================== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TSJC99FM43"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-TSJC99FM43');
+</script>
+
+<!-- ==========================================================
+     2) Redirect logic — set the WhatsApp number once here.
+     GA4's automatic UTM capture reads utm_source / utm_medium /
+     utm_campaign / utm_content / utm_term straight off the URL,
+     so nothing else needs to be done for those to be recorded.
+     ========================================================== -->
+<script>
+  // ---- configure this one line per deployment ----
+  var WHATSAPP_NUMBER = "+96565754001"; // E.164 format, no spaces or dashes
+  // -------------------------------------------------
+
+  var REDIRECT_DELAY_MS = 400; // long enough for the GA4 hit to send
+
+  function buildWhatsAppUrl(number) {
+    var digits = number.replace(/[^\d]/g, "");
+    return "https://wa.me/" + digits;
+  }
+
+  var target = buildWhatsAppUrl(WHATSAPP_NUMBER);
+  document.getElementById("fallbackLink").href = target;
+
+  setTimeout(function () {
+    window.location.href = target;
+  }, REDIRECT_DELAY_MS);
+</script>
+</body>
+</html>
