@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Redirecting to Instagram...</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: -apple-system, "Fira Sans", Segoe UI, Roboto, Arial, sans-serif;
+    background: #0a2a4a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .box { max-width: 420px; padding: 24px; }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 4px solid rgba(255,255,255,0.25);
+    border-top-color: #4ea8de;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  a.fallback { color: #9fd3ff; }
+  p { line-height: 1.5; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner"></div>
+    <p>Taking you to Instagram&hellip;</p>
+    <p><a class="fallback" id="fallbackLink" href="https://www.instagram.com/kuwait.hospital/">Click here if you are not redirected automatically</a></p>
+  </div>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TSJC99FM43"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-TSJC99FM43');
+</script>
+
+<script>
+  var TARGET_URL = "https://www.instagram.com/kuwait.hospital/";
+  var REDIRECT_DELAY_MS = 400;
+  setTimeout(function () {
+    window.location.href = TARGET_URL;
+  }, REDIRECT_DELAY_MS);
+</script>
+</body>
+</html>
